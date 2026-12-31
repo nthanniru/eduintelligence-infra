@@ -1,5 +1,6 @@
 # Terraform working directories
-**/.terraform/*
+**/.terraform/
+**/.terraform-*/
 
 # Terraform state
 *.tfstate
@@ -9,6 +10,7 @@
 # Terraform plans
 *.tfplan
 *.tfplan.json
+*.plan
 
 # Crash logs
 crash.log

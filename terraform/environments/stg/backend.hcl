@@ -1,3 +1,5 @@
-# Remote state is not configured in Phase 1.
-# Populate this file only after the encrypted backend is approved and bootstrapped.
-# Expected state key: eduintelligence/stg/terraform.tfstate
+bucket       = "eduintelligence-terraform-state-<AWS_ACCOUNT_ID>"
+key          = "eduintelligence/stg/terraform.tfstate"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true

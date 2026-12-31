@@ -35,6 +35,18 @@ jobs:
       - name: Check Terraform formatting
         run: terraform fmt -check -recursive terraform
 
+      - name: Initialize Terraform bootstrap
+        working-directory: terraform/bootstrap
+        run: terraform init -backend=false -input=false
+
+      - name: Validate Terraform bootstrap
+        working-directory: terraform/bootstrap
+        run: terraform validate -no-color
+
+      - name: Run Terraform bootstrap tests
+        working-directory: terraform/bootstrap
+        run: terraform test -no-color
+
       - name: Initialize root configuration
         working-directory: terraform
         run: terraform init -backend=false -input=false

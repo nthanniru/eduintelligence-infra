@@ -1,0 +1,14 @@
+# Keep source and documentation line endings consistent across platforms.
+*.tf           text eol=lf
+*.tfvars       text eol=lf
+*.tfvars.json  text eol=lf
+*.hcl          text eol=lf
+*.yaml         text eol=lf
+*.yml          text eol=lf
+*.sh           text eol=lf
+*.bash         text eol=lf
+*.zsh          text eol=lf
+*.py           text eol=lf
+*.md           text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf

@@ -59,9 +59,14 @@ Install Terraform 1.10.x, then run the following from the repository root:
 
 ```shell
 terraform fmt -check -recursive terraform
+terraform -chdir=terraform/bootstrap init -backend=false
+terraform -chdir=terraform/bootstrap validate
+terraform -chdir=terraform/bootstrap test
 terraform -chdir=terraform init -backend=false
 terraform -chdir=terraform validate
 terraform -chdir=terraform test
+terraform -chdir=terraform/modules/networking init -backend=false
+terraform -chdir=terraform/modules/networking validate
 terraform -chdir=terraform/modules/networking test
 ```
 
@@ -80,12 +85,17 @@ terraform -chdir=terraform plan -var-file=environments/stg/stg.tfvars
 terraform -chdir=terraform plan -var-file=environments/prod/prod.tfvars
 ```
 
-Remote state is intentionally not configured yet. After an encrypted S3 backend
-is approved and bootstrapped, configure separate state keys in the corresponding
-`backend.hcl` files: `eduintelligence/stg/terraform.tfstate` and
-`eduintelligence/prod/terraform.tfstate`. Keep bootstrap resources separate from
-the infrastructure that depends on them. Review a plan and obtain explicit
-approval before any deployment; production changes need explicit approval.
+The root Terraform configuration uses an S3 backend declaration with separate
+staging and production backend files. Both currently contain a literal
+`<AWS_ACCOUNT_ID>` placeholder. Replace it only after selecting the intended
+account and reviewing the remote-state bootstrap plan. The independent
+`terraform/bootstrap` root uses local state and creates the encrypted,
+versioned, public-access-blocked state bucket. Do not initialize the root against
+S3 until the bucket has been approved and created. See
+[docs/terraform-remote-state.md](docs/terraform-remote-state.md) for the safe
+bootstrap, backend initialization, IAM, and recovery workflow. Review plans and
+obtain explicit approval before deployment; production changes need explicit
+approval.
 
 ## Cost and security considerations
 
